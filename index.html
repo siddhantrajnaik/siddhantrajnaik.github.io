@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siddhant Raj Naik | Structural Virology</title>
+<meta name="description" content="PhD student at IIT Delhi working on structural virology with cryo-EM.">
+<meta name="theme-color" content="#dddcda">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23161616'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='%23fff'%3ESN%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/* Siddhant Raj Naik portfolio. Tokens first, then components. See DESIGN.md. */
+*{box-sizing:border-box;margin:0}
+
+:root{
+  /* Color: text */
+  --ink:#161616;--ink-hover:#000;--on-ink:#fff;--body:#474745;--mute:#5c5c59;--fade:#646461;
+  /* Color: surfaces, darkest to lightest */
+  --surface-page:#d5d4d2;--surface-card:#e8e8e6;--surface-hero:#eaeae8;--surface-raised:#f2f2f1;--surface-white:#fff;--surface-sunk:#e0e0dd;--line:#d3d3d0;
+  /* Radius */
+  --r-pill:99px;--r-panel:110px;--r-card:56px;--r-tile:15px;--r-focus:6px;
+  /* Type scale */
+  --t-xs:12px;--t-sm:14px;--t-md:16px;--t-lg:21px;--t-xl:clamp(24px,3.2vw,34px);--t-2xl:clamp(34px,5vw,56px);
+  /* Spacing scale */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;
+  /* Elevation */
+  --shadow-pill:0 1px 0 #fff inset,0 2px 6px rgba(0,0,0,.06);
+  --shadow-pill-hover:0 1px 0 #fff inset,0 3px 10px rgba(0,0,0,.1);
+  --shadow-panel:0 28px 44px -34px rgba(0,0,0,.14);
+  --shadow-btn:0 1px 0 rgba(255,255,255,.14) inset,0 8px 16px -8px rgba(0,0,0,.35);
+  --shadow-btn-hover:0 1px 0 rgba(255,255,255,.14) inset,0 10px 20px -8px rgba(0,0,0,.45);
+  --shadow-avatar:0 6px 14px -6px rgba(0,0,0,.18);
+  /* Motion */
+  --ease:150ms ease;
+  /* Texture */
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='1.25' numOctaves='1' stitchTiles='stitch'/><feColorMatrix values='.667 .667 .667 0 -.5  .667 .667 .667 0 -.5  .667 .667 .667 0 -.5  0 0 0 0 1'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+}
+@media(max-width:700px){:root{--r-panel:56px;--r-card:34px}}
+
+html{scroll-behavior:smooth;scroll-padding-top:var(--s-5)}
+body{font-family:Figtree,Inter,system-ui,sans-serif;font-size:var(--t-sm);background:var(--surface-page);color:var(--ink);padding:var(--s-6) var(--s-5);line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.7;mix-blend-mode:overlay;background-image:var(--grain)}
+ul{list-style:none;padding:0}
+
+/* Text */
+h1{text-wrap:balance;font-size:var(--t-2xl);font-weight:600;line-height:1.1;letter-spacing:-.035em;max-width:780px;margin:var(--s-6) auto var(--s-5)}
+h2{font-size:var(--t-xl);font-weight:600;letter-spacing:-.035em;line-height:1.25;text-align:center}
+h3{font-size:var(--t-md);font-weight:600;letter-spacing:-.02em}
+.text-fade{color:var(--ink)}
+@supports(-webkit-background-clip:text) or (background-clip:text){.text-fade{background:linear-gradient(105deg,var(--ink) 28%,var(--fade) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.intro{font-size:var(--t-xl);font-weight:600;letter-spacing:-.035em;line-height:1.25;text-align:center;text-wrap:balance;max-width:660px;margin:0 auto}
+
+/* Page frame */
+.skip{position:absolute;left:var(--s-4);top:-100px;z-index:10;background:var(--ink);color:var(--on-ink);padding:var(--s-3) var(--s-4);border-radius:var(--r-pill);text-decoration:none;font-size:var(--t-sm)}
+.skip:focus{top:var(--s-4)}
+.card{position:relative;z-index:1;max-width:1100px;margin:auto;background:var(--surface-card);border-radius:var(--r-card);overflow:hidden;border:1px solid rgba(255,255,255,.85)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.5;mix-blend-mode:overlay;background-image:var(--grain)}
+
+/* Header bar */
+.bar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:var(--s-3) var(--s-4);flex-wrap:wrap;padding:var(--s-5) var(--s-7) var(--s-3);background:var(--surface-hero);font-size:var(--t-xs)}
+.bar-left{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap}
+.nav{display:flex;align-items:center;gap:var(--s-1) var(--s-2);flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;padding:var(--s-3) var(--s-1);min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.sep{color:var(--mute)}
+
+/* Controls */
+.pill{display:inline-flex;align-items:center;justify-content:center;background:var(--surface-white);color:var(--ink);border:0;border-radius:var(--r-pill);padding:var(--s-3) var(--s-5);font:inherit;font-size:var(--t-xs);font-weight:600;text-decoration:none;cursor:pointer;box-shadow:var(--shadow-pill);transition:box-shadow var(--ease),transform var(--ease)}
+.pill:hover{box-shadow:var(--shadow-pill-hover)}
+.pill:active{transform:translateY(1px);box-shadow:var(--shadow-pill)}
+.pill:disabled{opacity:.5;cursor:not-allowed;box-shadow:var(--shadow-pill)}
+.pill--lg{padding:var(--s-4) var(--s-5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);background:var(--ink);color:var(--on-ink);border:0;border-radius:var(--r-pill);padding:var(--s-4) var(--s-6);font:inherit;font-size:var(--t-xs);font-weight:600;text-decoration:none;cursor:pointer;box-shadow:var(--shadow-btn);transition:box-shadow var(--ease),transform var(--ease),background-color var(--ease)}
+.btn:hover{background:var(--ink-hover);box-shadow:var(--shadow-btn-hover)}
+.btn:active{transform:translateY(1px);box-shadow:var(--shadow-btn)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn--light{background:var(--surface-white);color:var(--ink);box-shadow:var(--shadow-pill)}
+.btn--light:hover{background:var(--surface-white);box-shadow:var(--shadow-pill-hover)}
+.link-more{display:inline-block;padding:var(--s-3) 0;color:var(--ink);font-size:var(--t-xs);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.link-more:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:var(--r-focus)}
+.pill:focus-visible,.btn:focus-visible,.skip:focus-visible{border-radius:var(--r-pill)}
+.chip{border:1px solid var(--line);border-radius:var(--r-pill);padding:var(--s-1) var(--s-3);font-size:var(--t-xs);font-weight:500;color:var(--body)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-3)}
+
+/* Hero panel */
+.panel-hero{position:relative;z-index:2;background:var(--surface-hero);border-radius:0 0 var(--r-panel) var(--r-panel);box-shadow:var(--shadow-panel);text-align:center;padding:var(--s-6) var(--s-5) var(--s-10)}
+.avatar-wrap{position:relative;width:104px;margin:0 auto}
+.avatar{position:relative;display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:var(--line);color:var(--mute);font-size:var(--t-lg);font-weight:700;overflow:hidden;border:3px solid var(--surface-white);box-shadow:var(--shadow-avatar)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.badge{position:absolute;left:76px;bottom:var(--s-1);white-space:nowrap;background:var(--surface-white);border-radius:var(--r-pill);padding:var(--s-2) var(--s-3);font-size:var(--t-xs);font-weight:500;box-shadow:var(--shadow-pill);transform:rotate(-10deg)}
+
+/* Logo panel */
+.panel-logos{position:relative;z-index:1;margin-top:calc(var(--r-panel) * -1);padding:calc(var(--r-panel) + var(--s-8)) var(--s-7) var(--s-8);background:var(--surface-raised);border-radius:0 0 var(--r-panel) var(--r-panel);box-shadow:var(--shadow-panel)}
+.logos{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--s-5) var(--s-8);color:var(--ink);font-size:var(--t-lg);font-weight:600;letter-spacing:-.03em}
+.logo--light{font-weight:500}
+.logo--serif{font-family:Georgia,serif;font-style:italic;font-weight:700;letter-spacing:-.04em}
+.logo--caps{text-transform:uppercase;font-weight:800;letter-spacing:-.05em}
+
+/* Content sections */
+.content{max-width:900px;margin:auto;padding:var(--r-panel) var(--s-7) var(--s-6)}
+.section{position:relative;margin-top:var(--s-9)}
+.section-rule{position:relative;height:1px;background:var(--line);margin-bottom:var(--s-7)}
+.section-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);background:var(--surface-white);border-radius:var(--r-pill);padding:var(--s-2) var(--s-5);font-size:var(--t-xs);font-weight:600;letter-spacing:0;line-height:1.5;box-shadow:var(--shadow-pill);white-space:nowrap}
+.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s-7) var(--s-6)}
+.column-head{display:flex;align-items:center;gap:var(--s-3);min-height:46px;margin-bottom:var(--s-4)}
+.column-time{font-size:var(--t-xs);color:var(--mute)}
+.column-sub{font-size:var(--t-xs);color:var(--mute);margin:var(--s-1) 0 var(--s-2)}
+.column p{color:var(--body);line-height:1.6;margin-bottom:var(--s-2)}
+.column p.column-sub{color:var(--mute);margin-bottom:var(--s-2)}
+.icon-tile{display:grid;place-items:center;width:46px;height:46px;border-radius:var(--r-tile);background:var(--surface-white);box-shadow:var(--shadow-pill);color:var(--ink)}
+.icon{width:22px;height:22px;stroke-width:1.5}
+
+/* Contact panel + footer */
+.panel-contact{position:relative;z-index:2;margin-top:var(--r-panel);background:var(--surface-raised);border-radius:var(--r-panel) var(--r-panel) 0 0;padding:var(--s-9) var(--s-5) var(--s-6);text-align:center}
+.icon-disc{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--surface-sunk);margin:0 auto var(--s-6);color:var(--ink)}
+.actions{display:flex;gap:var(--s-3);justify-content:center;flex-wrap:wrap;margin-top:var(--s-6)}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;font-size:var(--t-xs);border-top:1px solid var(--line);margin:var(--s-9) var(--s-6) 0;padding-top:var(--s-5)}
+.footer .nav a{min-height:44px}
+
+@media(max-width:700px){
+  body{padding:var(--s-2)}
+  .bar{padding:var(--s-4) var(--s-4) var(--s-2)}
+  .nav{gap:0 var(--s-3)}
+  .sep{display:none}
+  .panel-hero{padding:var(--s-5) var(--s-4) var(--s-9)}
+  .panel-logos{padding:calc(var(--r-panel) + var(--s-6)) var(--s-4) var(--s-7)}
+  .logos{gap:var(--s-3) var(--s-5);font-size:var(--t-md)}
+  .content{padding:var(--s-8) var(--s-5) var(--s-3)}
+  .panel-contact{padding:var(--s-8) var(--s-4) var(--s-5)}
+  .footer{margin:var(--s-8) var(--s-1) 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill,.btn{transition:none}.pill:active,.btn:active{transform:none}}
+.address{margin-top:var(--s-5);font-size:var(--t-sm);color:var(--mute);line-height:1.8}
+.address a{color:var(--mute);text-underline-offset:3px}.address a:hover{color:var(--ink)}
+.icon-disc .icon{width:44px;height:44px;stroke-width:1.1}
+.btn .icon{width:14px;height:14px;stroke-width:2}
+.summary{max-width:680px;margin:0 auto;text-align:center;text-wrap:pretty;font-size:var(--t-lg);font-weight:500;line-height:1.5;letter-spacing:-.015em;color:var(--body)}
+.content > .section:first-child{margin-top:var(--s-6)}
+@media(max-width:700px){.summary{font-size:var(--t-md)}}
+</style></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="card">
+<header class="bar"><div class="bar-left"><span>blz258027@bioschool.iitd.ac.in</span><button class="pill" id="copy" type="button" aria-live="polite">Copy</button></div>
+<nav class="nav" aria-label="Elsewhere"><a href="https://www.linkedin.com/in/siddhant-raj-naik-22065b205" rel="noopener">LinkedIn</a><span class="sep" aria-hidden="true">/</span><a href="https://www.instagram.com/siddhantrajnaik" rel="noopener">Instagram</a></nav></header>
+<main id="content">
+<section class="panel-hero" aria-label="Introduction">
+<div class="avatar-wrap"><div class="avatar"><span aria-hidden="true">SN</span><img src="photo.jpg" alt="Siddhant Raj Naik" width="104" height="104" onerror="this.remove()"></div><span class="badge" aria-hidden="true">Siddhant Raj Naik</span></div>
+<h1 class="text-fade">Hi, I&rsquo;m Siddhant. I work on the structure of viruses, and I love building small apps for everyday use.</h1>
+<a class="btn" href="#experience">See my work <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></section>
+<div class="panel-logos"><p class="summary">I&rsquo;m a PhD student at the Kusuma School of Biological Sciences, IIT Delhi, where I work on virus structures with cryo&#8209;EM. Before this I did a BS&#8209;MS in biology at IISER Berhampur. Away from the microscope I build things: the app my lab runs on, a tool that maps the openings in virus capsids, a camera guide for drawing rangoli, and a card game I play with friends.</p></div>
+<div class="content">
+<section class="section" id="education" aria-labelledby="education-h"><div class="section-rule"><h2 class="section-tag" id="education-h">Education</h2></div><div class="columns"><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span><span class="column-time">2025 - Present</span></div><h3>PhD student</h3><p class="column-sub">Kusuma School of Biological Sciences, IIT Delhi</p><p>I work on virus structures with cryo-EM: how the capsid is put together, and what that tells us about infection.</p><ul class="chips"><li class="chip">Cryo-EM</li><li class="chip">Relion</li><li class="chip">CryoSPARC</li><li class="chip">Python</li></ul></article><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span class="column-time">2020 - 2025</span></div><h3>BS-MS, Biological Sciences</h3><p class="column-sub">IISER Berhampur</p><p>Five years of biology with a minor in engineering biology. This is where I got into structural biology and bioinformatics. I finished with a CPI of 8.0.</p><ul class="chips"><li class="chip">Academia</li><li class="chip">Research</li><li class="chip">Lab Safety</li><li class="chip">Scientific Writing</li></ul></article><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12"/><path d="M9 7h6M9 17h6"/></svg></span><span class="column-time">2024 - 2025</span></div><h3>Master's thesis: GH95</h3><p class="column-sub">Clostridium perfringens</p><p>I studied GH95 glycosyl hydrolases in Clostridium perfringens, the bacterium behind gas gangrene and food poisoning, to see how they help it get through host tissue. I grew the bacteria, cloned the genes, ran chromatography and predicted the enzyme structures.</p><ul class="chips"><li class="chip">Cloning</li><li class="chip">PCR</li><li class="chip">Gel Electrophoresis</li><li class="chip">Chromatography</li></ul></article></div></section><section class="section" id="experience" aria-labelledby="experience-h"><div class="section-rule"><h2 class="section-tag" id="experience-h">Experience</h2></div><div class="columns"><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 15c-1 2-1 4-1 5 1 0 3 0 5-1"/><path d="M14 4c4-1 6 0 6 0s1 2 0 6l-6 6-6-6z"/><circle cx="15" cy="9" r="1.3"/></svg></span><span class="column-time">Jan 2023 - Jul 2024</span></div><h3>Founder, BLUDhaba</h3><p class="column-sub">Campus Startup</p><p>I started a food delivery service on campus that connected students with local restaurants. I built the website and ran the deliveries myself.</p><ul class="chips"><li class="chip">Entrepreneurship</li><li class="chip">Web Dev</li><li class="chip">Logistics</li><li class="chip">Management</li></ul></article><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.2"/><path d="M17 14c2.5 0 4 1.8 4 5"/></svg></span><span class="column-time">Dec 2024 - 2025</span></div><h3>Student Coordinator</h3><p class="column-sub">Student Career Cell</p><p>I ran career programmes and events, and was the link between students and the companies hiring them.</p><ul class="chips"><li class="chip">Leadership</li><li class="chip">Communication</li><li class="chip">Event Management</li></ul></article><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.2"/><path d="M17 14c2.5 0 4 1.8 4 5"/></svg></span><span class="column-time">Jun 2021 - Sep 2023</span></div><h3>Core Committee Member</h3><p class="column-sub">IIEC, IISER Berhampur</p><p>I helped organise events and workshops on innovation and entrepreneurship.</p><ul class="chips"><li class="chip">Event Planning</li><li class="chip">Teamwork</li><li class="chip">Innovation</li></ul></article></div></section><section class="section" id="project" aria-labelledby="project-h"><div class="section-rule"><h2 class="section-tag" id="project-h">Projects</h2></div><div class="columns"><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12 3 7M12 12v10"/></svg></span><span class="column-time">2026</span></div><h3>Capsid Symmetry Tool</h3><p class="column-sub">Gate residues in icosahedral virus capsids</p><p>Virus capsids have openings where their symmetry axes pass through the shell. I wanted to know which amino acids line them, so I measured it across 181 PDB structures from 175 viruses. You can browse the results online.</p><p><a class="link-more" href="https://tinyurl.com/capsidtool" rel="noopener">Try it in the browser</a></p><ul class="chips"><li class="chip">Python</li><li class="chip">PDB</li><li class="chip">SQLite</li></ul></article><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></svg></span><span class="column-time">2026</span></div><h3>MB Lab</h3><p class="column-sub">Lab app, Structural Virology Lab, IIT Delhi</p><p>The app our lab runs on. Orders, stock, samples, bookings and the visitor log are all in one place, and there is an assistant you can just talk to. I also wrote the user guide.</p></article><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.5"/><path d="M12 2c2 3 2 5 0 7-2-2-2-4 0-7zM12 22c-2-3-2-5 0-7 2 2 2 4 0 7zM2 12c3-2 5-2 7 0-2 2-4 2-7 0zM22 12c-3 2-5 2-7 0 2-2 4-2 7 0z"/></svg></span><span class="column-time">2026</span></div><h3>Rangoli AR</h3><p class="column-sub">Camera guide for drawing rangoli</p><p>Point your phone at the floor and it lays a rangoli design over the camera view, locked to the floor's perspective, so you can trace it with powder. It can also make up new patterns for you.</p><p><a class="link-more" href="https://siddhantrajnaik.github.io/rangoli-ar/" rel="noopener">Try it on your phone</a></p></article><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3"/><path d="M7 15h10"/></svg></span></div><h3>LabFlow</h3><p class="column-sub">Lab management system</p><p>A lab management system I built for protocols, experiment logs, inventory and equipment booking.</p></article><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M8 11h2M12 11h2M8 15h2M12 15h2M8 19h2"/></svg></span></div><h3>SidLab Tools</h3><p class="column-sub">LabSuite: calculator and protocol suite</p><p>Calculators and protocol generators for everyday bench work. It runs in the browser, so there is nothing to install.</p><p><a class="link-more" href="https://siddhantrajnaik.github.io/SidLab-Tools/" rel="noopener">Open it</a></p><ul class="chips"><li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">Tailwind CSS</li></ul></article><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="12" height="16" rx="2"/><path d="M9 7.2 5.4 8.2a1.6 1.6 0 0 0-1.1 2l2.6 9.6a1.6 1.6 0 0 0 2 1.1l5.1-1.4"/><path d="M15 7.5c-1.6 1.8-3 2.9-3 4.3a1.6 1.6 0 0 0 3 .8 1.6 1.6 0 0 0 3-.8c0-1.4-1.4-2.5-3-4.3zM15 12.6v2.4"/></svg></span><span class="column-time">2026</span></div><h3>Trump Card Royal</h3><p class="column-sub">Multiplayer card game</p><p>A trick-taking card game for 4 to 6 friends in the browser. Make a room, share the four-letter code and play, with trumps, secret calls and Joker rules. Everyone can listen to the same YouTube track in sync, and the round’s best and worst players get a title.</p><p><a class="link-more" href="https://trump-royale.onrender.com/" rel="noopener">Play it</a></p><ul class="chips"><li class="chip">Node.js</li><li class="chip">Socket.IO</li></ul></article><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3"/><path d="M7 15h10"/></svg></span><span class="column-time">University Project</span></div><h3>Molecular Cloning</h3><p class="column-sub">Lab Project</p><p>I cloned a gene into pET-28b: extraction, PCR and gel electrophoresis, planned in SnapGene with NEB Cutter.</p><ul class="chips"><li class="chip">SnapGene</li><li class="chip">PCR</li><li class="chip">pET-28b</li><li class="chip">NEB Cutter</li></ul></article><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19 13 11"/></svg></span><span class="column-time">Fieldwork</span></div><h3>Sustainability Informatics</h3><p class="column-sub">Kevada Cultivation</p><p>Fieldwork in Ganjam district on how Kevada is grown and processed. We visited plantations and processing units and looked at how to make it more sustainable.</p><ul class="chips"><li class="chip">Fieldwork</li><li class="chip">Data Collection</li><li class="chip">Sustainability</li></ul></article></div></section><section class="section" id="publication" aria-labelledby="publication-h"><div class="section-rule"><h2 class="section-tag" id="publication-h">Publications</h2></div><div class="columns"><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-3a3 3 0 0 0-3 3"/></svg></span><span class="column-time">Academic Contrib.</span></div><h3>Book chapter, co-author</h3><p class="column-sub">In-vitro Protein PTMs</p><p>I co-wrote a chapter on in-vitro modifications of proteins, DNA and RNA. My part was the literature review and the data analysis.</p><ul class="chips"><li class="chip">Literature Review</li><li class="chip">Scientific Writing</li><li class="chip">Collaboration</li></ul></article></div></section><section class="section" id="interest" aria-labelledby="interest-h"><div class="section-rule"><h2 class="section-tag" id="interest-h">Interests</h2></div><div class="columns"><article class="column"><div class="column-head"><span class="icon-tile"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span class="column-time">6 Years Exp</span></div><h3>Investing</h3><p class="column-sub">Family portfolios</p><p>I have done technical and fundamental analysis for about six years, and I look after three family portfolios.</p><ul class="chips"><li class="chip">Technical Analysis</li><li class="chip">Fundamental Analysis</li><li class="chip">Risk Mgmt</li></ul></article></div></section><section class="section" id="skills" aria-labelledby="skills-h"><div class="section-rule"><h2 class="section-tag" id="skills-h">Skills</h2></div><div class="columns"><article class="column"><h3>Structural Bio</h3><ul class="chips"><li class="chip">Cryo-EM</li><li class="chip">X-ray Crystallography</li><li class="chip">NMR</li><li class="chip">PyMOL</li><li class="chip">Chimera</li></ul></article><article class="column"><h3>Molecular Bio</h3><ul class="chips"><li class="chip">PCR</li><li class="chip">Cloning</li><li class="chip">Protein Purification</li><li class="chip">Western Blotting</li><li class="chip">Cell Culture</li></ul></article><article class="column"><h3>Computation</h3><ul class="chips"><li class="chip">Python</li><li class="chip">R</li><li class="chip">MATLAB</li><li class="chip">AlphaFold</li><li class="chip">Linux/Bash</li><li class="chip">SPSS</li></ul></article><article class="column"><h3>Web/Design</h3><ul class="chips"><li class="chip">React</li><li class="chip">HTML/CSS</li><li class="chip">Figma</li><li class="chip">Adobe XD</li><li class="chip">Premiere Pro</li><li class="chip">Photoshop</li></ul></article></div></section><section class="section" id="learning" aria-labelledby="learning-h"><div class="section-rule"><h2 class="section-tag" id="learning-h">Learning</h2></div><div class="columns"><article class="column"><h3>Coursework</h3><ul><li>Structure-Guided Drug Discovery</li><li>Applications of Genetic Engineering</li><li>Advanced Cell Biology</li><li>Biology of Infectious Diseases</li><li>Immunology</li><li>Biostatistics</li></ul></article><article class="column"><h3>Certifications</h3><ul><li>Destination AI (Intro) <span class="column-time">OpenClassrooms</span></li><li>Data Science Foundation <span class="column-time">Great Learning</span></li><li>CSS Properties Course <span class="column-time">Great Learning</span></li></ul></article></div></section>
+</div>
+</main>
+<footer class="panel-contact"><div class="icon-disc"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12 3 7M12 12v10"/></svg></div>
+<h2 class="text-fade">Interested in any of my work? Write to me.</h2>
+<div class="actions"><a class="btn" href="mailto:blz258027@bioschool.iitd.ac.in"><svg class="icon"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a><a class="pill pill--lg" href="https://wa.me/918249524316" rel="noopener">WhatsApp</a></div>
+<p class="address">Hauz Khas, IIT Delhi<br><a href="tel:+918249524316">+91 82495 24316</a></p>
+<div class="footer"><span>&copy; 2026 Siddhant Raj Naik</span><nav class="nav" aria-label="Footer"><a href="#education">Education</a><span class="sep" aria-hidden="true">/</span><a href="#experience">Experience</a><span class="sep" aria-hidden="true">/</span><a href="#project">Projects</a><span class="sep" aria-hidden="true">/</span><a href="#publication">Publications</a><span class="sep" aria-hidden="true">/</span><a href="https://www.linkedin.com/in/siddhant-raj-naik-22065b205" rel="noopener">LinkedIn</a><span class="sep" aria-hidden="true">/</span><a href="https://www.instagram.com/siddhantrajnaik" rel="noopener">Instagram</a></nav></div></footer>
+</div>
+<script>(function(){var t="blz258027@bioschool.iitd.ac.in";function cp(b,l){function ok(){b.textContent="Copied";setTimeout(function(){b.textContent=l},1500)}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok)}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();ok()}}var a=document.getElementById("copy");if(a)a.onclick=function(){cp(a,"Copy")}})()</script>
+</body></html>
